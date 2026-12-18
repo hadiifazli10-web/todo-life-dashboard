@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A personal to-do list life dashboard with a Pomodoro timer, quick links, and themes. Data stays in your browser." />
+  <title>To-Do List Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    /* Apply the saved theme before the page paints to avoid a flash. */
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("tdl.theme"));
+        if (saved === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) { /* storage unavailable, keep light theme */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="app-title">&#127793; To-Do Life Dashboard</h1>
+        <p class="clock-line">
+          <span id="clock">--:--:--</span>
+          <span class="dot" aria-hidden="true">&#8226;</span>
+          <span id="date-line">Loading date&hellip;</span>
+        </p>
+        <p class="greeting-line">
+          <span id="greeting-text">Hello</span>
+          <span id="greeting-name" class="greeting-name"></span>
+          <button id="edit-name-btn" class="btn btn-ghost btn-small" type="button"
+                  aria-label="Change the name shown in the greeting">Edit name</button>
+        </p>
+        <form id="name-form" class="name-form hidden" autocomplete="off">
+          <label class="sr-only" for="name-input">Your name</label>
+          <input id="name-input" type="text" maxlength="30" placeholder="Type your name" />
+          <button class="btn btn-small" type="submit">Save</button>
+          <button class="btn btn-ghost btn-small" type="button" id="name-cancel-btn">Cancel</button>
+        </form>
+      </div>
+      <div class="topbar-right">
+        <button id="theme-toggle" class="btn btn-ghost theme-toggle" type="button"
+                aria-label="Switch between light and dark theme">
+          <span id="theme-icon">&#9790;</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="grid">
+
+      <!-- Pomodoro timer -->
+      <section class="card card-timer" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="card-title">&#9201;&#65039; Pomodoro Timer</h2>
+        <p id="timer-display" class="timer-display">25:00</p>
+        <p id="timer-status" class="timer-status" role="status" aria-live="polite">Ready to focus</p>
+
+        <div class="timer-controls">
+          <button id="timer-start" class="btn" type="button">Start</button>
+          <button id="timer-stop" class="btn btn-secondary" type="button">Stop</button>
+          <button id="timer-reset" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+
+        <div class="timer-duration">
+          <label for="duration-input">Duration (minutes)</label>
+          <input id="duration-input" type="number" min="1" max="120" step="1" value="25" />
+          <button id="duration-apply" class="btn btn-small" type="button">Apply</button>
+        </div>
+        <p class="hint">The Pomodoro technique: one focused session, then a short break.</p>
+      </section>
+
+      <!-- To-do list -->
+      <section class="card card-tasks" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading" class="card-title">&#9989; To-Do List</h2>
+
+        <form id="task-form" class="row-form" autocomplete="off">
+          <label class="sr-only" for="task-input">New task</label>
+          <input id="task-input" type="text" maxlength="120" placeholder="What needs doing?" required />
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <p id="task-error" class="error hidden" role="alert"></p>
+
+        <div class="list-tools">
+          <label for="task-sort">Sort by</label>
+          <select id="task-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="alpha">A to Z</option>
+          </select>
+          <span class="task-count" id="task-count"></span>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+        <p id="task-empty" class="empty hidden">No tasks yet. Add your first one above.</p>
+      </section>
+
+      <!-- Quick links -->
+      <section class="card card-links" aria-labelledby="links-heading">
+        <h2 id="links-heading" class="card-title">&#128279; Quick Links</h2>
+
+        <form id="link-form" class="row-form" autocomplete="off">
+          <label class="sr-only" for="link-name-input">Website name</label>
+          <input id="link-name-input" type="text" maxlength="40" placeholder="Name (e.g. GitHub)" required />
+          <label class="sr-only" for="link-url-input">Website address</label>
+          <input id="link-url-input" type="text" maxlength="200"
+                 placeholder="example.com or https://example.com" required />
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <p id="link-error" class="error hidden" role="alert"></p>
+
+        <ul id="link-list" class="link-list"></ul>
+        <p id="link-empty" class="empty hidden">No links saved yet.</p>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>All data is saved in this browser only, using Local Storage.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

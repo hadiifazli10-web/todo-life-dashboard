@@ -1,0 +1,383 @@
+/* ============================================================
+   To-Do List Life Dashboard
+   Purple gradient background, white rounded cards, dark theme.
+   ============================================================ */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --page-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  --card-bg: #ffffff;
+  --card-border: rgba(106, 17, 203, 0.12);
+  --card-shadow: 0 10px 30px rgba(31, 26, 71, 0.18);
+  --text-main: #241d3a;
+  --text-soft: #6f6884;
+  --accent: #6a11cb;
+  --accent-strong: #5b0fb3;
+  --accent-soft: #f1e9ff;
+  --input-bg: #ffffff;
+  --input-border: #cfc6e6;
+  --danger: #c0392b;
+  --success: #1e8e5a;
+}
+
+[data-theme="dark"] {
+  --page-gradient: linear-gradient(135deg, #1b0b3a 0%, #0d1b4d 100%);
+  --card-bg: #221a33;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --text-main: #f0ecfa;
+  --text-soft: #a9a2c2;
+  --accent: #a06bff;
+  --accent-strong: #8a4dff;
+  --accent-soft: #2d2050;
+  --input-bg: #1a1329;
+  --input-border: #3d3357;
+  --danger: #ff8a7a;
+  --success: #6fd39f;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-gradient);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Header ---------- */
+.topbar {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.app-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+  letter-spacing: -0.01em;
+}
+
+.clock-line,
+.greeting-line {
+  margin: 2px 0;
+}
+
+.clock-line #clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.clock-line .dot { margin: 0 8px; color: var(--text-soft); }
+
+.greeting-line {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.greeting-name { color: var(--accent); margin-left: 6px; }
+
+.name-form {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Layout ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 22px 24px;
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.hint {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--input-border);
+}
+
+.btn-small { padding: 5px 12px; font-size: 0.8rem; }
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--input-border);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  color: var(--text-main);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.row-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row-form input[type="text"]:first-of-type,
+#task-input { flex: 1 1 150px; }
+
+#link-url-input { flex: 1 1 170px; }
+
+.error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 8px 0 0;
+}
+
+.empty {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin: 12px 0 0;
+}
+
+/* ---------- Timer ---------- */
+.card-timer { text-align: center; }
+
+.timer-display {
+  margin: 6px 0;
+  font-size: clamp(2.6rem, 8vw, 3.6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.timer-display.is-done {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { color: var(--text-main); }
+  50% { color: var(--danger); }
+}
+
+.timer-status {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  min-height: 1.4em;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timer-duration {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+.timer-duration input[type="number"] { width: 80px; }
+
+/* ---------- Task list ---------- */
+.list-tools {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  flex-wrap: wrap;
+}
+
+.task-count { margin-left: auto; font-size: 0.85rem; }
+
+.task-list,
+.link-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+  transition: opacity 0.15s ease;
+}
+
+.task-item .task-check {
+  width: 20px; height: 20px;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-item .task-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.task-item.is-done .task-text {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+.task-item input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+}
+
+/* ---------- Link list ---------- */
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--accent-soft);
+}
+
+.link-item a {
+  flex: 1;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.link-item a:hover,
+.link-item a:focus-visible { text-decoration: underline; }
+
+.link-item .link-host {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+}
+
+[data-theme="dark"] .footer { color: rgba(240, 236, 250, 0.7); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .page { padding: 16px 12px 32px; }
+
+  .topbar { padding: 18px 16px; }
+
+  .card { padding: 18px 16px; }
+
+  .timer-controls .btn { flex: 1 1 auto; }
+
+  .list-tools .task-count { margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-display.is-done { animation: none; color: var(--danger); }
+  .btn:hover { transform: none; }
+}
